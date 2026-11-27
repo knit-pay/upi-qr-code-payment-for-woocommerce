@@ -888,6 +888,13 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			exit;
 		}
 
+		// Same rule the checkout form applies: when a transaction ID is given, it must be 12 characters.
+		if ( ! empty( $_POST['upiwc_transaction_id'] ) && 12 !== strlen( sanitize_text_field( wp_unslash( $_POST['upiwc_transaction_id'] ) ) ) ) {
+			$title = __( 'UPI Transaction ID should be of 12 digits.', 'upi-qr-code-payment-for-woocommerce' );
+			wp_die( $title, get_bloginfo( 'name' ) );
+			exit;
+		}
+
 		if ( 'show_require' === $this->transaction_image && ( empty( $_FILES['upiwc_file'] ) || empty( $_FILES['upiwc_file']['name'] ) ) ) {
 			$title = __( 'UPI Transaction Screenshot is required.', 'upi-qr-code-payment-for-woocommerce' );
 			wp_die( $title, get_bloginfo( 'name' ) );
