@@ -122,25 +122,25 @@ final class UPIWC_Private_Screenshots {
 	 * object; the caller persists it with `WC_Order::save()`.
 	 *
 	 * @param WC_Order $order Order being captured.
-	 * @return void
+	 * @return bool True when the screenshot was stored, false otherwise.
 	 */
 	public static function handle_payment_screenshot( $order ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- nonce is verified in the caller (order bound check).
 		if ( empty( $_FILES['upiwc_file'] ) || ! is_array( $_FILES['upiwc_file'] ) ) {
 			// phpcs:enable
-			return;
+			return false;
 		}
 
 		$file = $_FILES['upiwc_file']; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked by the caller; validated line by line below.
 
 		if ( ! isset( $file['error'] ) || UPLOAD_ERR_OK !== (int) $file['error'] ) {
 			$order->add_order_note( __( 'Screenshot upload failed. Please try again.', 'upi-qr-code-payment-for-woocommerce' ), false );
-			return;
+			return false;
 		}
 
 		if ( empty( $file['tmp_name'] ) || empty( $file['name'] ) ) {
 			$order->add_order_note( __( 'Screenshot upload failed. Please try again.', 'upi-qr-code-payment-for-woocommerce' ), false );
-			return;
+			return false;
 		}
 
 		// Validate the real file type, never trust the browser-supplied MIME value.
@@ -164,7 +164,7 @@ final class UPIWC_Private_Screenshots {
 
 		if ( empty( $ext ) ) {
 			$order->add_order_note( __( 'File type is not valid!', 'upi-qr-code-payment-for-woocommerce' ), false );
-			return;
+			return false;
 		}
 
 		// Size limit.
@@ -178,14 +178,14 @@ final class UPIWC_Private_Screenshots {
 				),
 				false
 			);
-			return;
+			return false;
 		}
 
 		$stored = self::store_uploaded_file( $file['tmp_name'], $ext );
 
 		if ( is_wp_error( $stored ) ) {
 			$order->add_order_note( $stored->get_error_message(), false );
-			return;
+			return false;
 		}
 
 		$order->update_meta_data( self::META_FILE, $stored );
@@ -203,6 +203,8 @@ final class UPIWC_Private_Screenshots {
 			),
 			false
 		);
+
+		return true;
 	}
 
 	/**

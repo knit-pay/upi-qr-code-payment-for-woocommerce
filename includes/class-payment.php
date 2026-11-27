@@ -860,6 +860,14 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 			exit;
 		}
 
+		// This handler belongs to this gateway only: never confirm an order that
+		// was placed with a different payment method.
+		if ( $this->id !== $order->get_payment_method() ) {
+			$title = __( 'This order was not placed with this payment method.', 'upi-qr-code-payment-for-woocommerce' );
+			wp_die( $title, get_bloginfo( 'name' ) );
+			exit;
+		}
+
 		// Verify order needs payment and is in expected status
 		if ( ! $order->needs_payment() ) {
 			$title = __( 'Order does not need payment.', 'upi-qr-code-payment-for-woocommerce' );
@@ -909,6 +917,26 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				$order->set_transaction_id( $transaction_id );
 			}
 
+			// Save the payment screenshot before any state change: an upload the
+			// plugin rejects must not leave the order marked as paid.
+			$screenshot_failed = false;
+
+			if ( ! empty( $_FILES['upiwc_file'] ) && ! empty( $_FILES['upiwc_file']['name'] ) ) {
+				if ( class_exists( 'UPIWC_Private_Screenshots' ) ) {
+					// Store the screenshot privately (never in the Media Library).
+					$screenshot_failed = ( true !== UPIWC_Private_Screenshots::handle_payment_screenshot( $order ) );
+				} else {
+					$screenshot_failed = true;
+					$order->add_order_note( __( 'Screenshot storage is unavailable, screenshot was not saved.', 'upi-qr-code-payment-for-woocommerce' ), false );
+				}
+			}
+
+			if ( 'show_require' === $this->transaction_image && $screenshot_failed ) {
+				$title = __( 'Payment screenshot could not be saved. Please upload a JPG or PNG image and try again.', 'upi-qr-code-payment-for-woocommerce' );
+				wp_die( $title, get_bloginfo( 'name' ) );
+				exit;
+			}
+
 			$status_to_update = apply_filters( 'upiwc_capture_payment_order_status', $this->payment_status, $order );
 			$order->update_status( $status_to_update );
 
@@ -923,15 +951,6 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 
 			// update post meta
 			$order->update_meta_data( '_upiwc_order_paid', 'yes' );
-
-			if ( ! empty( $_FILES['upiwc_file'] ) && ! empty( $_FILES['upiwc_file']['name'] ) ) {
-				if ( class_exists( 'UPIWC_Private_Screenshots' ) ) {
-					// Store the screenshot privately (never in the Media Library).
-					UPIWC_Private_Screenshots::handle_payment_screenshot( $order );
-				} else {
-					$order->add_order_note( __( 'Screenshot storage is unavailable, screenshot was not saved.', 'upi-qr-code-payment-for-woocommerce' ), false );
-				}
-			}
 
 			$order->save();
 
