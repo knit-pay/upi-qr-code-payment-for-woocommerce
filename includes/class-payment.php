@@ -500,21 +500,35 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 	 * Validate UPI ID field
 	 */
 	public function validate_fields() {
-		if ( empty( $_POST['customer_upiwc_address'] ) && in_array( $this->upi_address, [ 'show', 'show_handle' ] ) && 'yes' === $this->require_upi ) {
+		$raw_address = isset( $_POST['customer_upiwc_address'] ) ? $_POST['customer_upiwc_address'] : '';
+		$raw_handle  = isset( $_POST['customer_upiwc_handle'] ) ? $_POST['customer_upiwc_handle'] : '';
+
+		$fields_shown = in_array( $this->upi_address, [ 'show', 'show_handle' ], true );
+		$is_required  = ( $fields_shown && 'yes' === $this->require_upi );
+
+		if ( $is_required && empty( $raw_address ) ) {
 			wc_add_notice( __( '<strong>UPI Address</strong> is a required field.', 'upi-qr-code-payment-for-woocommerce' ), 'error' );
 			return false;
 		}
 
-		if ( empty( $_POST['customer_upiwc_handle'] ) && 'show_handle' === $this->upi_address && 'yes' === $this->require_upi ) {
+		if ( $is_required && 'show_handle' === $this->upi_address && empty( $raw_handle ) ) {
 			wc_add_notice( __( '<strong>UPI Handle</strong> is a required field.', 'upi-qr-code-payment-for-woocommerce' ), 'error' );
 			return false;
 		}
 
-		$regex = '/^[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*$/i';
-		if ( 'show_handle' === $this->upi_address ) {
-			$regex = '/^[_a-z0-9-]+(\.[_a-z0-9-]+)*$/i';
+		$address = sanitize_text_field( wp_unslash( $raw_address ) );
+		$handle  = sanitize_text_field( wp_unslash( $raw_handle ) );
+
+		if ( ! empty( $raw_handle ) && ! preg_match( '/^@?[a-z0-9.-]+$/i', $handle ) ) {
+			wc_add_notice( __( '<strong>UPI Handle</strong> is not valid.', 'upi-qr-code-payment-for-woocommerce' ), 'error' );
+			return false;
 		}
-		if ( in_array( $this->upi_address, [ 'show', 'show_handle' ] ) && 'yes' === $this->require_upi && ! preg_match( $regex, sanitize_text_field( $_POST['customer_upiwc_address'] ) ) ) {
+
+		$address_pattern = ( 'show_handle' === $this->upi_address )
+			? '/^[_a-z0-9-]+(\.[_a-z0-9-]+)*$/i'
+			: '/^[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+(\.[a-z0-9-]+)*$/i';
+
+		if ( $is_required && ! preg_match( $address_pattern, $address ) ) {
 			wc_add_notice( __( 'Please enter a <strong>valid UPI Address</strong>!', 'upi-qr-code-payment-for-woocommerce' ), 'error' );
 			return false;
 		}
@@ -596,7 +610,9 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 	public function process_payment( $order_id ) {
 		$order       = wc_get_order( $order_id );
 		$upi_address = ! empty( $_POST['customer_upiwc_address'] ) ? sanitize_text_field( wp_unslash( $_POST['customer_upiwc_address'] ) ) : '';
-		$upi_address = ! empty( $_POST['customer_upiwc_handle'] ) ? $upi_address . '@' . sanitize_text_field( wp_unslash( $_POST['customer_upiwc_handle'] ) ) : $upi_address;
+		$upi_handle  = ! empty( $_POST['customer_upiwc_handle'] ) ? ltrim( sanitize_text_field( wp_unslash( $_POST['customer_upiwc_handle'] ) ), '@' ) : '';
+		$upi_address = ! empty( $upi_handle ) ? $upi_address . '@' . $upi_handle : $upi_address;
+		$upi_address = preg_replace( '/[^a-z0-9._@-]/i', '', $upi_address );
 		$message     = __( 'Awaiting UPI Payment!', 'upi-qr-code-payment-for-woocommerce' );
 
 		// Mark as pending (we're awaiting the payment)
@@ -607,7 +623,7 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 
 		if ( ! empty( $upi_address ) ) {
 			$order->update_meta_data( '_transaction_upi_id', preg_replace( '/\s+/', '', $upi_address ) );
-			$message .= '<br />' . sprintf( __( 'UPI ID: %s', 'upi-qr-code-payment-for-woocommerce' ), preg_replace( '/\s+/', '', $upi_address ) );
+			$message .= '<br />' . sprintf( __( 'UPI ID: %s', 'upi-qr-code-payment-for-woocommerce' ), esc_html( preg_replace( '/\s+/', '', $upi_address ) ) );
 		}
 
 		// add some order notes
