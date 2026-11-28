@@ -3,7 +3,7 @@
  * Plugin Name: UPI QR Code Payment Gateway
  * Plugin URI: https://wordpress.org/plugins/upi-qr-code-payment-for-woocommerce/
  * Description: It enables a WooCommerce site to accept payments through UPI apps like BHIM, Google Pay, Paytm, PhonePe or any Banking UPI app. Avoid payment gateway charges.
- * Version: 1.7.1
+ * Version: 1.7.2
  * Author: Team KnitPay
  * Author URI: https://www.knitpay.org/
  * License: GPLv3
@@ -48,7 +48,7 @@ final class UPIWC {
 	 *
 	 * @var string
 	 */
-	public $version = '1.7.1';
+	public $version = '1.7.2';
 
 	/**
 	 * Minimum version of WordPress required to run UPIWC.
@@ -62,7 +62,7 @@ final class UPIWC {
 	 *
 	 * @var string
 	 */
-	private $php_version = '7.0';
+	private $php_version = '7.3';
 
 	/**
 	 * Hold install error messages.

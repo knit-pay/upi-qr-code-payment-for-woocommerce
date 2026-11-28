@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.7.2
+Release Date: November 28, 2026
+
+* Improved UPI ID validation on the checkout and payment confirmation screens.
+* Payment confirmation now verifies the order's payment method and the required transaction reference format.
+* Payment screenshots are validated and stored before an order's status is updated.
+* Added a FAQ entry about protecting the private screenshot folder on nginx servers.
+* Raised the minimum PHP requirement to 7.3.
+
 ## 1.7.1
 Release Date: November 15, 2026
 
