@@ -51,6 +51,7 @@ jobs:
 
       - name: Install WordPress and WooCommerce
         run: |
+          mkdir -p "$WP_DIR"
           wp core download --path="$WP_DIR"
           wp config create --path="$WP_DIR" --dbname=wordpress_test --dbuser=root --dbpass=root \
             --dbhost=127.0.0.1:3306 --skip-check
@@ -63,7 +64,10 @@ jobs:
           wp option update woocommerce_calc_taxes no --path="$WP_DIR"
 
       - name: Get PHPUnit
-        run: curl -sSLo tests/bin/phpunit.phar https://phar.phpunit.de/phpunit-9.phar
+        run: |
+          mkdir -p tests/bin
+          curl -fsSL -o tests/bin/phpunit.phar https://phar.phpunit.de/phpunit-9.phar
+          php tests/bin/phpunit.phar --version
 
       - name: Run the suite
         run: php -d memory_limit=1G tests/bin/phpunit.phar -c phpunit.xml.dist
