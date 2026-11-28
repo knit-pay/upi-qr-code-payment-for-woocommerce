@@ -675,6 +675,7 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		$hide_mobile_qr   = ( wp_is_mobile() && 'no' === $this->qrcode_mobile );
 		$show_intent_btn  = ( wp_is_mobile() && 'yes' === $this->intent );
 		$show_qr_download = ( wp_is_mobile() && 'yes' === $this->download_qr );
+		$user_agent       = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
 		
 		$qr_code_class = ( $hide_mobile_qr ) ? 'upiwc-hide' : 'upiwc-show';
 		$form_class    = ( 'hide' !== $this->transaction_id || 'hide' !== $this->transaction_image ) ? 'upiwc-payment-confirm-form-container' : 'upiwc-payment-confirm-form-container upiwc-hidden';
@@ -719,7 +720,7 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 						</div>
 						<?php if ( $show_intent_btn ) { ?>
 							<div class="upiwc-payment-container">
-								<?php if ( stripos( $_SERVER['HTTP_USER_AGENT'], 'iPhone' ) !== false ) { ?>
+								<?php if ( stripos( $user_agent, 'iPhone' ) !== false ) { ?>
 									<div class="upiwc-payment-hint"><?php esc_html_e( 'Pay with installed app', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
 								<?php } else { ?>
 									<div class="upiwc-payment-hint"><?php esc_html_e( 'Pay with installed app, or use others', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
@@ -743,7 +744,7 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 										</div>
 										<div class="app-title"><?php esc_html_e( 'Paytm', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
 									</div>
-									<?php if ( stripos( $_SERVER['HTTP_USER_AGENT'], 'iPhone' ) === false ) { ?>
+									<?php if ( stripos( $user_agent, 'iPhone' ) === false ) { ?>
 										<div class="upiwc-payment-btn" data-type="upi">
 											<div class="app-logo">
 												<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/bhim.svg' ); ?>" alt="bhim-app-logo" class="logo">
@@ -846,7 +847,7 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 		}
 
 		// Verify order key matches
-		if ( $order->get_order_key() !== $post_order_key ) {
+		if ( ! hash_equals( (string) $order->get_order_key(), (string) $post_order_key ) ) {
 			$title = __( 'Invalid order key.', 'upi-qr-code-payment-for-woocommerce' );
 			wp_die( $title, get_bloginfo( 'name' ) );
 			exit;

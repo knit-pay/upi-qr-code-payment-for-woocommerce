@@ -134,4 +134,44 @@ add_filter(
 	}
 );
 
+/**
+ * Remove fixtures left behind by a crashed or timed-out run.
+ *
+ * Only touches orders and products created by these tests (marker: the test billing
+ * email / product name) and older than 30 minutes, so an in-flight run is never hit.
+ */
+function upiwc_purge_stale_fixtures(): void {
+	$cutoff = time() - 1800;
+
+	$orders = wc_get_orders(
+		array(
+			'billing_email' => 'upiwc-test@example.com',
+			'limit'         => 50,
+			'status'        => 'any',
+		)
+	);
+	foreach ( $orders as $order ) {
+		$created = $order->get_date_created();
+		if ( $created && $created->getTimestamp() < $cutoff ) {
+			$order->delete( true );
+		}
+	}
+
+	$products = wc_get_products(
+		array(
+			'limit' => 50,
+			'name'  => 'UPIWC Test Product',
+			'type'  => 'simple',
+		)
+	);
+	foreach ( $products as $product ) {
+		$created = $product->get_date_created();
+		if ( $created && $created->getTimestamp() < $cutoff ) {
+			$product->delete( true );
+		}
+	}
+}
+
+upiwc_purge_stale_fixtures();
+
 require __DIR__ . '/helpers.php';

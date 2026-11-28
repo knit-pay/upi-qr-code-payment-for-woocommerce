@@ -81,6 +81,10 @@ Yes. You can access this from 'WooCommerce > Settings > Payments > UPI QR Code'.
 
 Go to 'WooCommerce > Settings > Payments > UPI QR Code', enable/disable options as per your need and save your changes.
 
+= Are payment screenshots protected if the site runs on nginx? =
+
+On Apache and LiteSpeed the plugin's `.htaccess` file blocks direct access to the `wp-content/uploads/upiwc-private/` folder. nginx ignores `.htaccess`, so on nginx add `location ^~ /wp-content/uploads/upiwc-private/ { deny all; }` to your server block. Without that rule the screenshots are still protected by their random 24-character file names, but the server rule is recommended. The same applies to Apache when `AllowOverride` is set to `None`: ask your host to block that folder at server level.
+
 = Is this plugin compatible with any themes? =
 
 Yes, this plugin is compatible with any theme. Also, compatible with Genesis, Divi themes.
