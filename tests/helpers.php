@@ -108,6 +108,20 @@ function upiwc_fake_image_upload( string $name = 'shot.png' ): array {
 }
 
 /**
+ * Read an order after another process changed it.
+ *
+ * WooCommerce/WP caches order data in several places (OrderCache, the HPOS datastore and
+ * the object cache), and clearing them individually still returned the pre-change copy in
+ * testing. These are throwaway test processes, so flushing the cache outright is the
+ * reliable way to see what the other process actually wrote.
+ */
+function upiwc_fresh_order( int $order_id ): WC_Order {
+	wp_cache_flush();
+
+	return wc_get_order( $order_id );
+}
+
+/**
  * A transaction reference that cannot collide with orders already in the database.
  */
 function upiwc_unique_reference(): string {

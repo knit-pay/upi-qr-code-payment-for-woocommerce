@@ -194,7 +194,7 @@ final class CapturePaymentTest extends PHPUnit\Framework\TestCase {
 
 		list( $code, $output ) = $this->run_capture( 'success', $order, $reference );
 
-		$fresh = wc_get_order( $order->get_id() );
+		$fresh = upiwc_fresh_order( $order->get_id() );
 
 		$this->assertSame( 0, $code, 'subprocess output: ' . implode( ' | ', $output ) );
 		$this->assertSame( 'on-hold', $fresh->get_status() );
