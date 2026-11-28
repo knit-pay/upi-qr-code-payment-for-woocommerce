@@ -5,8 +5,12 @@ on:
     types: [published]
     
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   deploy:
     name: New release
+    needs: tests
     runs-on: ubuntu-latest
     environment: wp.org plugin
     
