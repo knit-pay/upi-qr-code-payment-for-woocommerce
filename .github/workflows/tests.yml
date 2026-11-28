@@ -1,0 +1,69 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  phpunit:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: wordpress_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      WP_DIR: /tmp/wp
+      UPIWC_TEST_SITE: /tmp/wp
+      UPIWC_TEST_DB_PORT: '3306'
+      UPIWC_ALLOW_NON_LOCAL: '1'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mysqli, mbstring
+          coverage: none
+
+      - name: Install WP-CLI
+        run: |
+          curl -sSLo /tmp/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          chmod +x /tmp/wp-cli.phar
+          sudo mv /tmp/wp-cli.phar /usr/local/bin/wp
+
+      - name: Install WordPress and WooCommerce
+        run: |
+          wp core download --path="$WP_DIR"
+          wp config create --path="$WP_DIR" --dbname=wordpress_test --dbuser=root --dbpass=root \
+            --dbhost=127.0.0.1:3306 --skip-check
+          wp core install --path="$WP_DIR" --url=http://example.test --title="Plugin tests" \
+            --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
+          wp plugin install woocommerce --activate --path="$WP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$WP_DIR/wp-content/plugins/upi-qr-code-payment-for-woocommerce"
+          wp plugin activate upi-qr-code-payment-for-woocommerce --path="$WP_DIR"
+          wp option update woocommerce_currency INR --path="$WP_DIR"
+          wp option update woocommerce_calc_taxes no --path="$WP_DIR"
+
+      - name: Get PHPUnit
+        run: curl -sSLo tests/bin/phpunit.phar https://phar.phpunit.de/phpunit-9.phar
+
+      - name: Run the suite
+        run: php -d memory_limit=1G tests/bin/phpunit.phar -c phpunit.xml.dist

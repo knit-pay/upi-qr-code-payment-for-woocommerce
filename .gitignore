@@ -1,2 +1,6 @@
 .vscode
 node_modules/
+# test tooling
+/tests/bin/phpunit.phar
+/.phpunit.result.cache
+/tests/boot.log
