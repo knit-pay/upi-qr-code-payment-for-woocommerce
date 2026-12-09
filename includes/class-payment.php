@@ -363,14 +363,14 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 				'title'       => __( 'Instructions:', 'upi-qr-code-payment-for-woocommerce' ),
 				'type'        => 'textarea',
 				'description' => __( 'Instructions that will be added to the order pay popup on desktop devices.', 'upi-qr-code-payment-for-woocommerce' ),
-				'default'     => __( 'Please scan the QR code with any UPI app to pay for your order. After payment, enter the UPI Reference ID or Transaction Number (e.g. 401422121258) on the next screen. We\'ll manually verify your payment using the provided information.', 'upi-qr-code-payment-for-woocommerce' ),
+				'default'     => __( 'Please scan the QR code with any UPI app to pay for your order. After payment, enter the UPI Reference ID or Transaction Number (e.g. 123456789012) on the next screen. We\'ll manually verify your payment using the provided information.', 'upi-qr-code-payment-for-woocommerce' ),
 				'desc_tip'    => false,
 			],
 			'instructions_mobile' => [
 				'title'       => __( 'Mobile Instructions:', 'upi-qr-code-payment-for-woocommerce' ),
 				'type'        => 'textarea',
 				'description' => __( 'Instructions that will be added to the order pay popup on mobile devices.', 'upi-qr-code-payment-for-woocommerce' ),
-				'default'     => __( 'Please scan the QR code with any UPI app to pay for your order. After payment, enter the UPI Reference ID or Transaction Number (e.g. 401422121258) on the next screen. We\'ll manually verify your payment using the provided information.', 'upi-qr-code-payment-for-woocommerce' ),
+				'default'     => __( 'Please scan the QR code with any UPI app to pay for your order. After payment, enter the UPI Reference ID or Transaction Number (e.g. 123456789012) on the next screen. We\'ll manually verify your payment using the provided information.', 'upi-qr-code-payment-for-woocommerce' ),
 				'desc_tip'    => false,
 			],
 			'confirm_message'     => [
@@ -787,7 +787,7 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 													<span class="field-required">*</span>
 												<?php } ?>
 											</label>
-											<input type="text" id="upiwc-payment-transaction-number" name="upiwc_transaction_id" maxlength="12" onkeypress="return upiwcIsNumber(event)" />
+											<input type="text" id="upiwc-payment-transaction-number" name="upiwc_transaction_id" maxlength="12" inputmode="numeric" placeholder="e.g. 123456789012" onkeypress="return upiwcIsNumber(event)" />
 										</div>
 									<?php } ?>
 									<?php if ( 'hide' !== $this->transaction_image ) { ?>

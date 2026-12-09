@@ -91,6 +91,11 @@
                         .upiwc-payment-confirm-form .upiwc-form-row label .field-required {
                             color: #ff9b9b;
                         }
+
+                        .upiwc-payment-confirm-form .upiwc-form-row input[type="text"]::placeholder {
+                            color: rgba(255, 255, 255, 0.6);
+                            opacity: 1;
+                        }
                     }
                 }
             }
@@ -273,10 +278,6 @@
                                 align-items: center;
                                 justify-content: center;
                             }
-
-                            &:focus {
-                                outline: none;
-                            }
                         }
                     }
 
@@ -346,6 +347,7 @@
 
                         .upiwc-payment-info-text {
                             line-height: 1.5;
+                            text-align: left;
 
                             @media only screen and (max-width: 576px) {
                                 font-size: 14px;
@@ -436,6 +438,11 @@
                                         transition: all 0.3s ease;
                                         margin: 0;
 
+                                        &::placeholder {
+                                            color: #757575;
+                                            opacity: 1;
+                                        }
+
                                         @media only screen and (max-width: 576px) {
                                             font-size: 16px;
                                         }
@@ -447,11 +454,12 @@
 
                                     input[type="file"] {
                                         width: 80%;
+                                        max-width: 100%;
                                         font-size: 12px;
                                         font-family: inherit;
 
                                         @media only screen and (max-width: 576px) {
-                                            width: 90%;
+                                            width: 80%;
                                             font-size: 13px;
                                         }
                                     }
@@ -466,6 +474,10 @@
                                     font-size: 12px;
                                 }
                             }
+                        }
+
+                        .upiwc-payment-confirm-text {
+                            text-align: left;
                         }
                     }
                 }
@@ -512,10 +524,6 @@
                 &[disabled] {
                     opacity: .7;
                     pointer-events: none;
-                }
-
-                &:focus {
-                    outline: none;
                 }
 
                 &:hover {
