@@ -77,8 +77,14 @@
                         }
                     }
 
-                    .upiwc-payment-error {
-                        color: #ff7070;
+                    .upiwc-payment-confirm-form-container {
+                        .upiwc-payment-error {
+                            color: #ff9b9b;
+                        }
+
+                        .upiwc-payment-confirm-form .upiwc-form-row label .field-required {
+                            color: #ff9b9b;
+                        }
                     }
                 }
             }
@@ -368,7 +374,7 @@
                                         margin-bottom: 0;
 
                                         .field-required {
-                                            color: #ff0000;
+                                            color: #d83333;
                                         }
                                     }
         
@@ -383,7 +389,7 @@
                                         padding: 6px 12px;
                                         vertical-align: middle;
                                         background-color: transparent;
-                                        color: #333;
+                                        color: inherit;
                                         border: 1px solid #ddd;
                                         transition: all 0.3s ease;
                                         margin: 0;
@@ -394,7 +400,7 @@
                                     }
 
                                     input[type="file"] {
-                                        width: 70%;
+                                        width: 80%;
                                         font-size: 12px;
                                         font-family: inherit;
                                     }
@@ -503,5 +509,13 @@
             outline: 2px solid currentColor;
             outline-offset: 2px;
         }
+    }
+}
+
+.jconfirm.jconfirm-dark .upiwc-report-fraud-link {
+    color: rgba(255, 255, 255, 0.72);
+
+    a {
+        color: rgba(255, 255, 255, 0.72);
     }
 }
