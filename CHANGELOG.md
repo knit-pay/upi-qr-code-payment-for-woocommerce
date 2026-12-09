@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.8.0
+Release Date: December 10, 2026
+
+* Added an Auto popup theme that follows the device's light/dark preference. Existing saved Light/Dark settings remain unchanged.
+* Improved dark-theme payment popup readability, including UTR input text, validation messages, the fraud-report link, and the page backdrop.
+* Improved the mobile payment popup: larger close target, real-case UPI ID display, readable app logos in dark mode, and larger text and footer controls.
+* Restored keyboard focus rings and added a numeric keypad for the UTR field to improve accessibility.
+* Left-aligned the payment instructions and confirmation copy for easier reading, and updated the UTR example to a clearly synthetic number.
+
 ## 1.7.2
 Release Date: November 28, 2026
 

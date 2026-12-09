@@ -3,7 +3,7 @@ Contributors: knitpay, gautammkgarg, infosatech
 Tags: upi, upi payment, woocommerce, qr code, bhim upi
 Requires at least: 4.6
 Tested up to: 7.2
-Stable tag: 1.7.2
+Stable tag: 1.8.0
 Requires PHP: 7.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
@@ -123,6 +123,15 @@ What if you forget the Nginx rule? Nothing is enumerated or leaked: new screensh
 == Changelog ==
 
 If you like UPI QR Code Payment Gateway for WooCommerce, please take a moment to [give a 5-star rating](https://wordpress.org/support/plugin/upi-qr-code-payment-for-woocommerce/reviews/?rate=5#new-post). It helps to keep development and support going strong. Thank you!
+
+= 1.8.0 =
+Release Date: December 10, 2026
+
+* Added an Auto popup theme that follows the device's light/dark preference. Existing saved Light/Dark settings remain unchanged.
+* Improved dark-theme payment popup readability, including UTR input text, validation messages, the fraud-report link, and the page backdrop.
+* Improved the mobile payment popup: larger close target, real-case UPI ID display, readable app logos in dark mode, and larger text and footer controls.
+* Restored keyboard focus rings and added a numeric keypad for the UTR field to improve accessibility.
+* Left-aligned the payment instructions and confirmation copy for easier reading, and updated the UTR example to a clearly synthetic number.
 
 = 1.7.2 =
 Release Date: November 28, 2026
