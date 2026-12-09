@@ -59,6 +59,12 @@
                 .upiwc-payment-actions .upiwc-payment-upi-id {
                     background-color: rgba(122,122,122,.3);
                 }
+
+                .upiwc-payment-info .upiwc-payment-info-logo .logo {
+                    background-color: #fff;
+                    border-radius: 4px;
+                    padding: 2px;
+                }
                 
                 .upiwc-payment-container {
                     border-color: rgba(122,122,122,.25);
@@ -112,6 +118,12 @@
         .jconfirm-closeIcon {
             color: #fff;
             font-size: 22px !important;
+            width: 44px;
+            height: 44px;
+            top: 0;
+            right: 0;
+            line-height: 40px !important;
+            opacity: .95;
         }
 
         .jconfirm-title-c {
@@ -128,6 +140,7 @@
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 10px;
+                    padding-right: 26px;
                     color: #fff;
 
                     .upiwc-payment-merchant-name {
@@ -142,6 +155,10 @@
                         padding: 2px 10px;
                         display: flex;
                         gap: 5px;
+
+                        @media only screen and (max-width: 576px) {
+                            font-size: 12px;
+                        }
 
                         .upiwc-payment-order-id {
                             font-weight: 600;
@@ -212,10 +229,14 @@
                             font-size: 12px;
                             background-color: rgb(122 122 122 / 7%);
                             padding: 5px 10px;
-                            text-transform: uppercase;
                             font-weight: 600;
                             line-height: 1.5;
                             cursor: pointer;
+
+                            @media only screen and (max-width: 576px) {
+                                font-size: 13px;
+                                padding: 8px 12px;
+                            }
                         }
 
                         .upiwc-payment-button {
@@ -244,6 +265,14 @@
                             background-image: none;
                             height: auto;
                             width: auto;
+
+                            @media only screen and (max-width: 576px) {
+                                font-size: 12px;
+                                min-height: 44px;
+                                display: inline-flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
 
                             &:focus {
                                 outline: none;
@@ -317,6 +346,11 @@
 
                         .upiwc-payment-info-text {
                             line-height: 1.5;
+
+                            @media only screen and (max-width: 576px) {
+                                font-size: 14px;
+                                line-height: 1.6;
+                            }
                         }
 
                         .upiwc-payment-info-logo {
@@ -343,6 +377,10 @@
                         justify-content: center;
                         align-items: center;
                         gap: 15px;
+
+                        @media only screen and (max-width: 576px) {
+                            font-size: 14px;
+                        }
 
                         .upiwc-payment-confirm-form-container {
                             display: flex;
@@ -373,6 +411,10 @@
                                         font-size: 12px;
                                         margin-bottom: 0;
 
+                                        @media only screen and (max-width: 576px) {
+                                            font-size: 13px;
+                                        }
+
                                         .field-required {
                                             color: #d83333;
                                         }
@@ -393,7 +435,11 @@
                                         border: 1px solid #ddd;
                                         transition: all 0.3s ease;
                                         margin: 0;
-        
+
+                                        @media only screen and (max-width: 576px) {
+                                            font-size: 16px;
+                                        }
+
                                         &:disabled {
                                             opacity: .5;
                                         }
@@ -403,6 +449,11 @@
                                         width: 80%;
                                         font-size: 12px;
                                         font-family: inherit;
+
+                                        @media only screen and (max-width: 576px) {
+                                            width: 90%;
+                                            font-size: 13px;
+                                        }
                                     }
                                 }
                             }
@@ -410,6 +461,10 @@
                             .upiwc-payment-error {
                                 color: #d83333;
                                 font-size: 11px;
+
+                                @media only screen and (max-width: 576px) {
+                                    font-size: 12px;
+                                }
                             }
                         }
                     }
@@ -445,6 +500,14 @@
                 height: auto;
                 box-shadow: none;
 
+                @media only screen and (max-width: 576px) {
+                    font-size: 13px;
+                    min-height: 44px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
                 &:disabled,
                 &[disabled] {
                     opacity: .7;
@@ -477,6 +540,10 @@
                     .upi-id {
                         font-size: 11px;
                         color: #6a6a6a;
+
+                        @media only screen and (max-width: 576px) {
+                            font-size: 12px;
+                        }
                     }
                 }
 
@@ -509,6 +576,10 @@
             outline: 2px solid currentColor;
             outline-offset: 2px;
         }
+    }
+
+    @media only screen and (max-width: 576px) {
+        font-size: 13px;
     }
 }
 
