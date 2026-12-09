@@ -66,6 +66,10 @@ jobs:
           mkdir -p "$WP_DIR/wp-content/plugins/upi-qr-code-payment-for-woocommerce"
           rsync -a --exclude='.git' --exclude='node_modules' "$GITHUB_WORKSPACE/" "$WP_DIR/wp-content/plugins/upi-qr-code-payment-for-woocommerce/"
           wp plugin activate upi-qr-code-payment-for-woocommerce --path="$WP_DIR"
+          if ! wp plugin is-active upi-qr-code-payment-for-woocommerce --path="$WP_DIR"; then
+            wp plugin activate upi-qr-code-payment-for-woocommerce --path="$WP_DIR"
+          fi
+          wp plugin is-active upi-qr-code-payment-for-woocommerce --path="$WP_DIR"
           wp option update woocommerce_currency INR --path="$WP_DIR"
           wp option update woocommerce_calc_taxes no --path="$WP_DIR"
 
