@@ -41,7 +41,7 @@
             closeIcon: true,
             bgOpacity: .8,
             lazyOpen: true,
-            theme: upiwcData.theme,
+            theme: 'auto' === upiwcData.theme ? ( window.matchMedia && window.matchMedia( '(prefers-color-scheme: dark)' ).matches ? 'dark' : 'light' ) : upiwcData.theme,
             onOpenBefore: function () {
                 this.$el.addClass( 'upiwc-payment-modal' );
 
