@@ -39,7 +39,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -63,10 +63,16 @@ jobs:
           wp core install --path="$WP_DIR" --url=http://example.test --title="Plugin tests" \
             --admin_user=admin --admin_password=password --admin_email=admin@example.com --skip-email
           wp plugin install woocommerce --activate --path="$WP_DIR"
-          ln -s "$GITHUB_WORKSPACE" "$WP_DIR/wp-content/plugins/upi-qr-code-payment-for-woocommerce"
+          mkdir -p "$WP_DIR/wp-content/plugins/upi-qr-code-payment-for-woocommerce"
+          rsync -a --exclude='.git' --exclude='node_modules' "$GITHUB_WORKSPACE/" "$WP_DIR/wp-content/plugins/upi-qr-code-payment-for-woocommerce/"
           wp plugin activate upi-qr-code-payment-for-woocommerce --path="$WP_DIR"
           wp option update woocommerce_currency INR --path="$WP_DIR"
           wp option update woocommerce_calc_taxes no --path="$WP_DIR"
+
+      - name: Verify plugin is loaded
+        run: |
+          wp plugin list --status=active --path="$WP_DIR"
+          wp eval 'if ( ! class_exists( "UPI_WC_Payment_Gateway" ) ) { WP_CLI::error( "UPI gateway class did not load" ); }' --path="$WP_DIR"
 
       - name: Get PHPUnit
         run: |
