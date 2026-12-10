@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.8.1
+Release Date: December 10, 2026
+
+* Restored centered payment instructions and confirmation copy.
+* Added CRED and Amazon Pay icons to the accepted UPI apps row.
+* Improved the icon row with consistent square tiles.
+* Prevented intermittent missing popup app logos caused by image lazy-loading.
+* Increased header spacing so merchant names do not overlap the close control.
+
 ## 1.8.0
 Release Date: December 10, 2026
 
