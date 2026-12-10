@@ -729,26 +729,26 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 								<div class="upiwc-payment-btn-container">
 									<div class="upiwc-payment-btn" data-type="gpay">
 										<div class="app-logo">
-											<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/googlepay.svg' ); ?>" alt="google-pay-app-logo" class="logo" loading="eager" data-no-lazy="1">
+											<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/googlepay.svg' ); ?>" alt="google-pay-app-logo" class="logo">
 										</div>
 										<div class="app-title"><?php esc_html_e( 'Google Pay', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
 									</div>
 									<div class="upiwc-payment-btn" data-type="phonepe">
 										<div class="app-logo">
-											<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/phonepe.svg' ); ?>" alt="phonepe-app-logo" class="logo" loading="eager" data-no-lazy="1">
+											<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/phonepe.svg' ); ?>" alt="phonepe-app-logo" class="logo">
 										</div>
 										<div class="app-title"><?php esc_html_e( 'PhonePe', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
 									</div>
 									<div class="upiwc-payment-btn" data-type="paytm">
 										<div class="app-logo">
-											<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/paytm.svg' ); ?>" alt="paytm-app-logo" class="logo" loading="eager" data-no-lazy="1">
+											<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/paytm.svg' ); ?>" alt="paytm-app-logo" class="logo">
 										</div>
 										<div class="app-title"><?php esc_html_e( 'Paytm', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
 									</div>
 									<?php if ( stripos( $user_agent, 'iPhone' ) === false ) { ?>
 										<div class="upiwc-payment-btn" data-type="upi">
 											<div class="app-logo">
-												<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/bhim.svg' ); ?>" alt="bhim-app-logo" class="logo" loading="eager" data-no-lazy="1">
+												<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/bhim.svg' ); ?>" alt="bhim-app-logo" class="logo">
 											</div>
 											<div class="app-title"><?php esc_html_e( 'Others', 'upi-qr-code-payment-for-woocommerce' ); ?></div>
 										</div>
@@ -769,12 +769,12 @@ class UPI_WC_Payment_Gateway extends \WC_Payment_Gateway {
 							</div>
 							<?php if ( ! $show_intent_btn ) { ?>
 								<div class="upiwc-payment-info-logo">
-									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/googlepay.svg' ); ?>" alt="google-pay-app-logo" class="logo" loading="eager" data-no-lazy="1">
-									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/phonepe.svg' ); ?>" alt="phonepe-app-logo" class="logo" loading="eager" data-no-lazy="1">
-									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/paytm.svg' ); ?>" alt="paytm-app-logo" class="logo" loading="eager" data-no-lazy="1">
-									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/cred.svg' ); ?>" alt="cred-app-logo" class="logo" loading="eager" data-no-lazy="1">
-									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/amazonpay.svg' ); ?>" alt="amazon-pay-app-logo" class="logo" loading="eager" data-no-lazy="1">
-									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/bhim.svg' ); ?>" alt="bhim-app-logo" class="logo" loading="eager" data-no-lazy="1">
+									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/googlepay.svg' ); ?>" alt="google-pay-app-logo" class="logo">
+									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/phonepe.svg' ); ?>" alt="phonepe-app-logo" class="logo">
+									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/paytm.svg' ); ?>" alt="paytm-app-logo" class="logo">
+									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/cred.svg' ); ?>" alt="cred-app-logo" class="logo">
+									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/amazonpay.svg' ); ?>" alt="amazon-pay-app-logo" class="logo">
+									<img src="<?php echo esc_url( UPIWC_URL . 'includes/icon/bhim.svg' ); ?>" alt="bhim-app-logo" class="logo">
 								</div>
 							<?php } ?>
 						</div>
