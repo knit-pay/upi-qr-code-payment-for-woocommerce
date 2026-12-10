@@ -115,10 +115,12 @@ What if you forget the Nginx rule? Nothing is enumerated or leaked: new screensh
 
 1. Admin Dashboard
 2. Checkout page
-3. QR Code Page
-4. Qr Code Verification Message
-5. Order Received/thank you page.
-6. Order Details
+3. QR Code Payment
+4. QR Code Verification
+5. QR Code Payment - Dark Mode
+6. QR Code Verification - Dark Mode
+7. Order Received/thank you page.
+8. Order Details
 
 == Changelog ==
 
